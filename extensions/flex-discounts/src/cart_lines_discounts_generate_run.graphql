@@ -1,0 +1,30 @@
+query RunInput {
+  cart {
+    lines {
+      id
+      quantity
+      cost {
+        amountPerQuantity {
+          amount
+        }
+      }
+      merchandise {
+        ... on ProductVariant {
+          __typename
+          id
+          product {
+            id
+            metafield(namespace: "fixed-price", key: "config") {
+              value
+            }
+          }
+        }
+      }
+    }
+  }
+  discount {
+    metafield(namespace: "fixed-price-discount", key: "config") {
+      value
+    }
+  }
+}
